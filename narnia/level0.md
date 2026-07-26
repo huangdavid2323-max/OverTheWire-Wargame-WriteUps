@@ -9,14 +9,14 @@ I began by navigating to /narnia/ folder and looking at the source code of narni
 
 ![IncorrectFormat](images/level0Image1.png)
 
-The val is now just “dead” but reversed. This implies that the system uses little endian format, such that I need to give “deadbeef” in reverse. I also realised that deadbeef is 8 bytes when supply each character individually, rather than 4 bytes, meaning that for val to store “0xdeadbeef” I need to somehow how the amount of bytes but maintain the word.
+The val is now just “dead” but reversed. This implies that the system uses little endian format, such that I need to give “deadbeef” in reverse. I also realised that deadbeef is 8 bytes when supply each character individually, rather than 4 bytes. This was when I realised I had a huge misunderstanding realising the required value was in hexadecimal format, meaning I'd have to somehow give my input as hexadecimal format.
 
 ## Sucessful Approach Documentation
-I searched online how to do this and I realised I can just use `echo` to format the bytes in two’s where two bytes store one ascii string using `/x<letters>` and pipe it into the program.
+I searched online how to do this and I realised I can just use `echo` to format my input as hexadecimal format using `/x<letters>` and pipe it into the program.
 
 ![CorrectFormat](images/level0Image2.png)
 
-I successfuly modified val variable to 0xdeadbeef but I was still not given a new shell terminal like the source code suggested and “WAY OFF!!!!” wasn’t outputed this time. I inspected the source code again and I knew for sure, that I was going into the correct if-statement chain because “WAY OFF!!!!” wasn’t printed so I had to conclude that `system(“bin/sh”)` was executing correctly but It wasn’t left open and just instantly closes. I then searched methods to keep the shell terminal open and there was a method involve leaving a hanging `cat` and I’d wrap the echo around parenthesis and chain the `cat` command to test if this would work.
+I successfuly modified val variable to 0xdeadbeef but I was still not given a new shell terminal like the source code suggested and “WAY OFF!!!!” wasn’t outputed this time. I inspected the source code again and I knew for sure, that I was going into the correct if-statement chain because “WAY OFF!!!!” wasn’t printed so I had to conclude that `system(“bin/sh”)` was executing correctly but It wasn’t left open and just instantly closes. I then searched methods to keep the shell terminal open and there was a method involve leaving a `cat` command without any arguments, causing it to read from stdin and also gain shell access. Performing this `cat` method and wrapping the echo around parenthesis will chain the `cat` command and I tested if this would work.
 
 ![CorrectResult](images/level0Image3.png)
 
