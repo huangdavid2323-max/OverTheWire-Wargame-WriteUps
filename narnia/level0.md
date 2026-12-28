@@ -1,4 +1,4 @@
-# Natas Level 0
+# Narnia Level 0
 ## Initial observations
 Prior to this wargame, I did some pre-reading on what type of wargame this involves and the type of exploitations methods this game specialises in and I realised it focuses on buffer overflow expoits. Specifically I need to understand the structure of the stack to then manipulate hard coded values in the source code.
 
